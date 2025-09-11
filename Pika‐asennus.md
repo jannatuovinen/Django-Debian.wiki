@@ -42,6 +42,7 @@ sudo password postgres
 ```
 Vaihda käyttäjäksi postgres
 ```
+sudo su postgres
 ```
 
 ```
