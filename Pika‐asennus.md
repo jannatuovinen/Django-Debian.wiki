@@ -17,7 +17,7 @@ Käynnistä kone uudelleen ja kirjaudu ensimmäisen käyttäjän tunnuksella.
 ## Tarvittavien pakettien asennus
 
 ```shell
-sudo apt-get install postgres postgres-contrib
+sudo apt-get install postgresql postgresql-contrib
 ```
 
 ```shell
