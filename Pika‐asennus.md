@@ -72,8 +72,13 @@ Siirry varasto-hakemistoon:
 cd varasto
 ```
 ## Virtuaaliympäristön luonti
+Luo Python-virtuaaliympäristö:
 ```
 python3 -m venv .venv
+```
+Aktivoi virtuaaliympäristö:
+```
+source .venv/bin/activate
 ```
 ## Migraatio
 ```
@@ -85,3 +90,14 @@ python manage.py migrate
 ```
 pip install gunicorn
 ```
+## Django
+Asenna Django:
+```
+## Staattiset elementit
+
+## Gunicorn-asennus
+
+## Palveluiden automaattinen käynnistys
+
+# NGINX-konfiguraatio
+````
