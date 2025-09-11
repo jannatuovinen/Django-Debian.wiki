@@ -62,8 +62,14 @@ exit
 exit
 ```
 ## Repositorion kloonaus
+Varmista, että olet ensimmäisenä käyttäjänä (janna) kotihakemistossa.
+Koloonaa Githubista sovelluksen repositorio:
 ```
 git clone https://github.com/dildorababaerova/varasto
+```
+Siirry varasto-hakemistoon:
+```
+cd varasto
 ```
 ## Virtuaaliympäristön luonti
 ```
