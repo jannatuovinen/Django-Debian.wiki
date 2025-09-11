@@ -208,6 +208,11 @@ Luo määritys staattisille tiedostoille:
 ```
 Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
 
+Käynnistä nginx uudelleen:
+```
+sudo service nginx restart
+```
+
 Anna tarvittavat oikeudet ensimmäisen käyttäjän kotihakemistoon:
 
 ```
