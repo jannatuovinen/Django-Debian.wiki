@@ -1,16 +1,63 @@
 # Tiivistetyt asennusohjeet
 Jos palvelinta ollaan asentamassa aimmin luotuun virtuaalikoneeseen, asennus voidaan tehdä tämän tiivistetyn ohjeen mukaisesti. Ohjeessa ne tehdään sudo-komennon avulla
+
 ## Käyttäjän luominen
-## Tarvittavien pakettien asennus
+Tehdään ensimmäisestä käyttäjästä `sudoers`-ryhmän jäsen. Jos kirjautunut pääkäyttäjätunnuksella (`root`) voit tehdä luonnin suoraan. Jos olet tavallisena käyttäjänä, vaihda pääkäyttäjäksi ensin. Korvaa `janna` käyttämälläsi tunnuksella.
+
+```shell
+su -l
 ```
+
+```shell
+usermod -aG sudo janna
+```
+
+Käynnistä kone uudelleen ja kirjaudu ensimmäisen käyttäjän tunnuksella.
+
+## Tarvittavien pakettien asennus
+
+```shell
 sudo apt-get install postgres postgres-contrib
 ```
-```
+
+```shell
 sudo apt-get install nginx
 ```
-```
+
+```shell
 sudo apt install git
 ```
-```
+
+```shell
 sudo apt install
+```
+## Tietokannan luonti
+Aseta postgres-käyttäjän salasana
+```
+sudo password postgres
+```
+Vaihda käyttäjäksi postgres
+```
+```
+
+```
+apt-get install postgresql postgresql-contrib
+```
+## Repositorion kloonaus
+```
+git clone https://github.com/dildorababaerova/varasto
+```
+## Virtuaaliympäristön luonti
+```
+python3 -m venv .venv
+```
+## Migraatio
+```
+python manage.py migrate
+```
+## Staattiset elementit
+
+## Gunicorn asennus
+```
+pip install gunicorn
 ```
