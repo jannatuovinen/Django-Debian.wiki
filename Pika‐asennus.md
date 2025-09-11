@@ -176,9 +176,10 @@ WantedBy=multi-user.target
 Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
 
 ## NGINX-konfiguraatio
-Siirry hakemistoon /etc/nginx/sites-enabled/:
-
+Siirry hakemistoon `/etc/nginx/sites-enabled/`:
+```
 cd /etc/nginx/sites-enabled/
+```
 Muokkaa tiedostoa default:
 ```
 sudo nano default
