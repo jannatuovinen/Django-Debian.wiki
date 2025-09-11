@@ -211,16 +211,16 @@ Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
 Anna tarvittavat oikeudet ensimmäisen käyttäjän kotihakemistoon:
 
 ```
-sudo chmod 711 /home/mikav
+chmod 711 /home/jannat
 ```
 Anna tarvittavat oikeudet ensimmäisen käyttäjän varastohakemistoon:
 
 ```
-sudo chmod 711 /home/mikav/varasto
+chmod 711 /home/jannat/varasto
 ```
 Anna tarvittavat oikeudet ensimmäisen staattisiin tiedostoihin:
 
 ```
-sudo chmod 755 /home/mikav/varasto/staticfiles
+chmod 755 /home/jannat/varasto/staticfiles
 ```
 Käynnistä kone uudelleen ja testaa toimivatko sivut oikein.
