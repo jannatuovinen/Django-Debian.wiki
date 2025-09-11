@@ -44,9 +44,9 @@ Vaihda käyttäjäksi postgres
 ```
 sudo su postgres
 ```
-
+Käynnistä SQL-tulkki
 ```
-apt-get install postgresql postgresql-contrib
+psql
 ```
 ## Repositorion kloonaus
 ```
