@@ -110,7 +110,7 @@ python manage.py collectstatic
 ```
 pip install gunicorn
 ```
-Palveluiden automaattinen käynnistys
+## Palveluiden automaattinen käynnistys
 
 Siirry hakemistoon `/etc/systemd/system/`
 ```
