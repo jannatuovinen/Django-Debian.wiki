@@ -38,7 +38,7 @@ apt install python3-venv
 ## Tietokannan luonti
 Aseta postgres-käyttäjän salasana
 ```
-sudo password postgres
+sudo passwd postgres
 ```
 Vaihda käyttäjäksi postgres
 ```
