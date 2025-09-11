@@ -79,11 +79,32 @@ Aktivoi virtuaaliympäristö:
 ```
 source .venv/bin/activate
 ```
+
+``` 
+pip install -r requirements.txt
+```
 ## Migraatio
+Avaa .env-tiedosto nano editorilla:
+```
+nano .env
+```
+Tee seuraavat tiedostoon seuraavat asetukset:
+```
+DB_NAME=varasto
+DB_USER=stockuser
+DB_PASSWORD=Q2werty7
+DB_HOST=localhost
+DB_PORT=5432
+```
+Venvin sisällä aja seuraava komento
 ```
 python manage.py migrate
 ```
 ## Staattiset elementit
+edelleen venvin sisällä 
+```
+python manage.py collectstatic
+```
 
 ## Gunicorn asennus
 ```
