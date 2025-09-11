@@ -110,14 +110,108 @@ python manage.py collectstatic
 ```
 pip install gunicorn
 ```
-## Django
-Asenna Django:
+Palveluiden automaattinen käynnistys
+Siirry hakemistoon /etc/systemd/system/
+
+cd /etc/systemd/system/
+Luo tiedosto gunicorn.socket:
+
+sudo nano gunicorn.socket
+Lisää tiedostoon seuraavat rivit:
 ```
-## Staattiset elementit
+[Unit]
+Description=gunicorn socket
 
-## Gunicorn-asennus
+[Socket]
+ListenStream=/run/gunicorn.sock
+# Our service won't need permissions for the socket, since it
+# inherits the file descriptor by socket activation.
+# Only the nginx daemon will need access to the socket:
+SocketUser=www-data
+SocketGroup=www-data
+# Once the user/group is correct, restrict the permissions:
+SocketMode=0660
 
-## Palveluiden automaattinen käynnistys
+[Install]
+WantedBy=sockets.target
+```
+Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
 
-# NGINX-konfiguraatio
-````
+Luo tiedosto gunicorn.service
+```
+sudo nano gunicorn.service
+```
+Lisää tiedostoon seuraavat rivit:
+```
+[Unit]
+Description=gunicorn daemon
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+# gunicorn can let systemd know when it is ready
+Type=notify
+NotifyAccess=main
+# the specific user that our service will run as
+User=mikav
+Group=mikav
+# this user can be transiently created by systemd
+# DynamicUser=true
+RuntimeDirectory=varasto
+WorkingDirectory=/home/mikav/varasto
+ExecStart=/home/mikav/varasto/.venv/bin/gunicorn order_from_stock.wsgi
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+# if your app does not need administrative capabilities, let systemd know
+# ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
+```
+Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
+
+## NGINX-konfiguraatio
+Siirry hakemistoon /etc/nginx/sites-enabled/:
+
+cd /etc/nginx/sites-enabled/
+Muokkaa tiedostoa default:
+```
+sudo nano default
+```
+Muokkaa oletussivun lataus location / muotoon:
+
+```
+        # Redirect home to Gunicorn server's socket defined in etc/systemd/system/gunicorn.sock
+	location / {
+        	include proxy_params;
+        	proxy_pass http://unix:/run/gunicorn.sock;
+    	}
+```
+Luo määritys staattisille tiedostoille:
+```
+
+        # Redirect path to static files to correct directory
+        location /static/ {
+                alias /home/mikav/varasto/staticfiles/;
+        }
+```
+Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
+
+Anna tarvittavat oikeudet ensimmäisen käyttäjän kotihakemistoon:
+
+```
+sudo chmod 711 /home/mikav
+```
+Anna tarvittavat oikeudet ensimmäisen käyttäjän varastohakemistoon:
+
+```
+sudo chmod 711 /home/mikav/varasto
+```
+Anna tarvittavat oikeudet ensimmäisen staattisiin tiedostoihin:
+
+```
+sudo chmod 755 /home/mikav/varasto/staticfiles
+```
+Käynnistä kone uudelleen ja testaa toimivatko sivut oikein.
