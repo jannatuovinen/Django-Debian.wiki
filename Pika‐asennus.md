@@ -111,12 +111,15 @@ python manage.py collectstatic
 pip install gunicorn
 ```
 Palveluiden automaattinen käynnistys
-Siirry hakemistoon /etc/systemd/system/
 
+Siirry hakemistoon `/etc/systemd/system/`
+```
 cd /etc/systemd/system/
+```
 Luo tiedosto gunicorn.socket:
-
+```
 sudo nano gunicorn.socket
+```
 Lisää tiedostoon seuraavat rivit:
 ```
 [Unit]
