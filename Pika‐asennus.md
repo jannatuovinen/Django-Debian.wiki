@@ -29,7 +29,11 @@ sudo apt install git
 ```
 
 ```shell
-sudo apt install
+sudo apt install python3-pip
+```
+
+```
+apt install python3-venv
 ```
 ## Tietokannan luonti
 Aseta postgres-käyttäjän salasana
