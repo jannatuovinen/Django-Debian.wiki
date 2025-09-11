@@ -59,7 +59,6 @@ Poistu tulkista ja palaa takaisin ensimmäiseksi käyttäjäksi:
 ```
 \q
 exit
-exit
 ```
 ## Repositorion kloonaus
 Varmista, että olet ensimmäisenä käyttäjänä (janna) kotihakemistossa.
