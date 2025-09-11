@@ -175,6 +175,11 @@ WantedBy=multi-user.target
 ```
 Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
 
+aja seuraava komento
+```
+sudo systemctl enable --now gunicorn.socket
+```
+
 ## NGINX-konfiguraatio
 Siirry hakemistoon `/etc/nginx/sites-enabled/`:
 ```
