@@ -208,8 +208,8 @@ Luo määritys staattisille tiedostoille:
 
         # Redirect path to static files to correct directory
         location /static/ {
-                alias /home/mikav/varasto/staticfiles/;
-        }
+                alias /home/janna/varasto/staticfiles/;
+    
 ```
 Tallenna muutokset `ctrl+o`, `enter`, `ctrl+x`
 
