@@ -83,7 +83,12 @@ source .venv/bin/activate
 ``` 
 pip install -r requirements.txt
 ```
-## Migraatio
+## Django
+
+Asenna Djangoprojektiin riippuvuudet:
+``` 
+pip install -r requirements.txt
+```
 Avaa .env-tiedosto nano editorilla:
 ```
 nano .env
