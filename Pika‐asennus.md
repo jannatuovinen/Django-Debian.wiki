@@ -80,9 +80,6 @@ Aktivoi virtuaaliympäristö:
 source .venv/bin/activate
 ```
 
-``` 
-pip install -r requirements.txt
-```
 ## Django
 
 Asenna Djangoprojektiin riippuvuudet:
