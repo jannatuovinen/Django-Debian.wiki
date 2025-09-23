@@ -161,13 +161,13 @@ After=network.target
 Type=notify
 NotifyAccess=main
 # the specific user that our service will run as
-User=mikav
-Group=mikav
+User=janna
+Group=janna
 # this user can be transiently created by systemd
 # DynamicUser=true
 RuntimeDirectory=varasto
-WorkingDirectory=/home/mikav/varasto
-ExecStart=/home/mikav/varasto/.venv/bin/gunicorn order_from_stock.wsgi
+WorkingDirectory=/home/janna/varasto
+ExecStart=/home/janna/varasto/.venv/bin/gunicorn order_from_stock.wsgi
 ExecReload=/bin/kill -s HUP $MAINPID
 KillMode=mixed
 TimeoutStopSec=5
