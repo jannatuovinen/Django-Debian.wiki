@@ -33,7 +33,7 @@ sudo apt install python3-pip
 ```
 
 ```
-apt install python3-venv
+sudo apt install python3-venv
 ```
 ## Tietokannan luonti
 Aseta postgres-käyttäjän salasana
