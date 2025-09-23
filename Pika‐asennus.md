@@ -98,11 +98,14 @@ DB_PASSWORD=Q2werty7
 DB_HOST=localhost
 DB_PORT=5432
 ```
+
+Tallenna ja poistu ctrl+o, enter, ctrl+x
+
 Venvin sisällä aja seuraava komento
 ```
 python manage.py migrate
 ```
-## Staattiset elementit
+Luo staattiset elementit
 edelleen venvin sisällä 
 ```
 python manage.py collectstatic
